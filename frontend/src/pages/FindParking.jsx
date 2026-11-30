@@ -64,8 +64,8 @@ export default function FindParking() {
   return (
     <div className="container-page py-6 lg:py-8">
       <div className="card mb-5 flex flex-col gap-4 p-4 lg:flex-row lg:items-center">
-        <label className="flex flex-1 items-center gap-3 rounded-xl border border-navy-200 bg-white px-4 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100">
-          <Search className="h-5 w-5 text-brand-600" />
+        <label className="flex flex-1 items-center gap-3 rounded-xl border border-navy-200 bg-surface px-4 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100">
+          <Search className="h-5 w-5 text-brand-600 dark:text-accent" />
           <span className="sr-only">Search destination</span>
           <input
             value={query}
@@ -92,7 +92,7 @@ export default function FindParking() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="rounded-xl border border-navy-200 bg-white px-3 py-2.5 text-sm font-semibold text-navy-700"
+            className="rounded-xl border border-navy-200 bg-surface px-3 py-2.5 text-sm font-semibold text-navy-700"
             aria-label="Sort results"
           >
             {sorts.map((s) => (
@@ -111,7 +111,7 @@ export default function FindParking() {
             className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
               filters.includes(c)
                 ? 'border-brand-600 bg-brand-600 text-white shadow-glow'
-                : 'border-navy-200 bg-white text-navy-600 hover:border-brand-300'
+                : 'border-navy-200 bg-surface text-navy-600 hover:border-brand-300'
             }`}
           >
             {c}
@@ -123,7 +123,7 @@ export default function FindParking() {
         <p className="text-sm font-semibold text-navy-700">{results.length} spaces nearby</p>
         <button
           onClick={() => setShowMap((v) => !v)}
-          className="rounded-lg border border-navy-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-700"
+          className="rounded-lg border border-navy-200 bg-surface px-3 py-1.5 text-xs font-semibold text-navy-700"
         >
           {showMap ? 'Show list' : 'Show map'}
         </button>

@@ -45,8 +45,8 @@ function PriceTag({ x, y, label, delay = '0s' }) {
       <g className="animate-float" style={{ animationDelay: delay }}>
         <rect x="-24" y="-13" width="48" height="24" rx="12" fill="rgba(255,255,255,.95)" />
         <path d="M-4 10.5 L0 17 L4 10.5Z" fill="rgba(255,255,255,.95)" />
-        <circle cx="-13" cy="-1" r="3.2" fill="#3374f6" />
-        <text x="4" y="3" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1b2d56" fontFamily="Plus Jakarta Sans, sans-serif">
+        <circle cx="-13" cy="-1" r="3.2" fill="#2f7d52" />
+        <text x="4" y="3" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1b3a2a" fontFamily="Times New Roman, Times, serif">
           {label}
         </text>
       </g>
@@ -62,17 +62,17 @@ export default function ParkingIllustration({ className = '' }) {
     <svg viewBox="0 0 480 400" className={className} aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="pi-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#5996ff" stopOpacity=".42" />
-          <stop offset="1" stopColor="#5996ff" stopOpacity="0" />
+          <stop offset="0" stopColor="#5e9e73" stopOpacity=".42" />
+          <stop offset="1" stopColor="#5e9e73" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="pi-ground" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4a74d4" />
-          <stop offset="1" stopColor="#23418c" />
+          <stop offset="0" stopColor="#3f8f63" />
+          <stop offset="1" stopColor="#14452c" />
         </linearGradient>
         <linearGradient id="pi-pin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#9cc2ff" />
-          <stop offset=".45" stopColor="#3374f6" />
-          <stop offset="1" stopColor="#1a2f8f" />
+          <stop offset="0" stopColor="#a7d9b4" />
+          <stop offset=".45" stopColor="#2f7d52" />
+          <stop offset="1" stopColor="#0e2e1d" />
         </linearGradient>
         <filter id="pi-blur" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="4" />
@@ -108,28 +108,28 @@ export default function ParkingIllustration({ className = '' }) {
         ))}
 
         {/* route into the highlighted bay */}
-        <path d="M92 -122 V20 H54" stroke="#a9ccff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="6 8" fill="none" vectorEffect="non-scaling-stroke" className="animate-dash" />
+        <path d="M92 -122 V20 H54" stroke="#bfe3c8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="6 8" fill="none" vectorEffect="non-scaling-stroke" className="animate-dash" />
         <circle cx="92" cy="-122" r="5" fill="#fff" />
 
         {/* target ring + car shadow */}
         <circle cx="0" cy="20" r="36" fill="none" stroke="#34d399" strokeWidth="2" vectorEffect="non-scaling-stroke" className="animate-breathe [transform-box:fill-box] [transform-origin:center]" />
-        <rect x="-33" y="4" width="76" height="38" rx="8" fill="#050b1f" opacity=".5" filter="url(#pi-blur)" />
+        <rect x="-33" y="4" width="76" height="38" rx="8" fill="#04100a" opacity=".5" filter="url(#pi-blur)" />
       </g>
 
       {/* miniature car (isometric boxes) */}
       <g>
-        <Box x={-28} y={0} z={0} w={14} d={4} h={8} top="#1b2d56" left="#0f1d3d" right="#0a1429" edge="rgba(255,255,255,.1)" />
-        <Box x={14} y={0} z={0} w={14} d={4} h={8} top="#1b2d56" left="#0f1d3d" right="#0a1429" edge="rgba(255,255,255,.1)" />
-        <Box x={-35} y={2} z={3} w={70} d={36} h={12} top="#6aa0ff" left="#2f66e8" right="#1f4fc4" />
-        <Box x={-18} y={5} z={15} w={36} d={30} h={11} top="#dbe8ff" left="#27468a" right="#17306b" />
+        <Box x={-28} y={0} z={0} w={14} d={4} h={8} top="#1b3a2a" left="#14281d" right="#0c1812" edge="rgba(255,255,255,.1)" />
+        <Box x={14} y={0} z={0} w={14} d={4} h={8} top="#1b3a2a" left="#14281d" right="#0c1812" edge="rgba(255,255,255,.1)" />
+        <Box x={-35} y={2} z={3} w={70} d={36} h={12} top="#6fbf8a" left="#2f7d52" right="#1b5e3b" />
+        <Box x={-18} y={5} z={15} w={36} d={30} h={11} top="#e4f3e8" left="#24573a" right="#163f29" />
         <polygon points={[[35, 6, 7], [35, 13, 7], [35, 13, 11], [35, 6, 11]].map(([a, b, c]) => P(a, b, c)).join(' ')} fill="#fff6c8" />
         <polygon points={[[35, 27, 7], [35, 34, 7], [35, 34, 11], [35, 27, 11]].map(([a, b, c]) => P(a, b, c)).join(' ')} fill="#fff6c8" />
-        <Box x={-28} y={38} z={0} w={14} d={4} h={9} top="#243a6b" left="#13244f" right="#0a1429" edge="rgba(255,255,255,.12)" />
-        <Box x={14} y={38} z={0} w={14} d={4} h={9} top="#243a6b" left="#13244f" right="#0a1429" edge="rgba(255,255,255,.12)" />
+        <Box x={-28} y={38} z={0} w={14} d={4} h={9} top="#24402f" left="#14281d" right="#0c1812" edge="rgba(255,255,255,.12)" />
+        <Box x={14} y={38} z={0} w={14} d={4} h={9} top="#24402f" left="#14281d" right="#0c1812" edge="rgba(255,255,255,.12)" />
       </g>
 
       {/* floating pin + its ground shadow */}
-      <ellipse cx="226" cy="297" rx="20" ry="7" fill="#050b1f" opacity=".35" className="animate-breathe [transform-box:fill-box] [transform-origin:center]" />
+      <ellipse cx="226" cy="297" rx="20" ry="7" fill="#04100a" opacity=".35" className="animate-breathe [transform-box:fill-box] [transform-origin:center]" />
       <g transform="translate(178 140)">
         <g className="animate-float">
           <path

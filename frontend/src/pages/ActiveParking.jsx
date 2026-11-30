@@ -31,7 +31,7 @@ export default function ActiveParking() {
           </span>
           <h1 className="mt-5 text-2xl font-extrabold">Parking complete</h1>
           <p className="mt-1 text-sm text-navy-500">Thanks for parking with ParkShare.</p>
-          <dl className="mt-6 space-y-2 rounded-xl bg-surface p-4 text-left text-sm">
+          <dl className="mt-6 space-y-2 rounded-xl bg-navy-50 p-4 text-left text-sm">
             <div className="flex justify-between"><dt className="text-navy-600">Duration</dt><dd className="font-semibold">{clock(seconds)}</dd></div>
             <div className="flex justify-between"><dt className="text-navy-600">Parking charge</dt><dd className="font-semibold">{rupees(cost)}</dd></div>
             <div className="flex justify-between"><dt className="text-navy-600">Platform fee</dt><dd className="font-semibold">{rupees(fee)}</dd></div>
@@ -68,7 +68,7 @@ export default function ActiveParking() {
             </p>
             <p className="mt-2 text-sm text-navy-500">Started at 10:00 AM</p>
             <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-navy-500">Running cost</p>
-            <p className="font-display text-3xl font-extrabold text-brand-700">{rupees(cost)}</p>
+            <p className="font-display text-3xl font-extrabold text-brand-700 dark:text-accent">{rupees(cost)}</p>
             <Button variant="primary" size="lg" className="mt-8 w-full" onClick={() => setEnded(true)}>
               End parking
             </Button>
@@ -89,7 +89,7 @@ export default function ActiveParking() {
             <Button variant="secondary" size="sm" icon={Navigation}>Get directions</Button>
             <Button variant="ghost" size="sm" icon={ReceiptText}>View booking</Button>
           </div>
-          <Link to="/find" className="mt-4 block text-center text-xs font-semibold text-brand-700 hover:underline">
+          <Link to="/find" className="mt-4 block text-center text-xs font-semibold text-brand-700 dark:text-accent hover:underline">
             Browse other spaces
           </Link>
         </section>

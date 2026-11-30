@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom'
 
 const variants = {
   primary:
-    'bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-glow hover:from-brand-400 hover:to-brand-600 hover:-translate-y-0.5',
-  dark: 'bg-navy-900 text-white shadow-soft hover:bg-navy-800 hover:-translate-y-0.5',
-  secondary: 'bg-white text-navy-800 border border-navy-200 shadow-soft hover:border-brand-300 hover:text-brand-700',
+    'bg-brand-600 text-white shadow-glow hover:bg-brand-700 hover:-translate-y-0.5',
+  dark: 'bg-ink-900 text-white shadow-soft hover:bg-ink-800 hover:-translate-y-0.5 dark:ring-1 dark:ring-navy-200',
+  secondary: 'bg-surface text-navy-800 border border-navy-200 shadow-soft hover:border-brand-300 hover:text-brand-700 dark:hover:text-accent',
   ghost: 'text-navy-700 hover:bg-navy-50',
   success: 'bg-emerald-500 text-white hover:bg-emerald-600 shadow-soft',
-  danger: 'bg-white text-red-600 border border-red-200 hover:bg-red-50',
+  danger: 'bg-surface text-red-600 border border-red-200 hover:bg-red-50 dark:text-red-400 dark:border-red-400/40 dark:hover:bg-red-500/10',
 }
 
 const sizes = {

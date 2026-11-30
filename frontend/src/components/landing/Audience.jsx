@@ -28,7 +28,7 @@ export default function Audience() {
       <div ref={ref} className="reveal mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stakeholders.map((s) => (
           <article key={s.title} className="card card-hover p-6 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-800 to-navy-900 text-white shadow-soft">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-ink-800 to-ink-900 text-white shadow-soft">
               <s.icon className="h-6 w-6" />
             </span>
             <h3 className="mt-4 font-bold text-navy-900">{s.title}</h3>
@@ -38,7 +38,7 @@ export default function Audience() {
       </div>
       <ul className="mt-8 grid gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-5 sm:grid-cols-2 lg:grid-cols-4">
         {benefits.map((b) => (
-          <li key={b.text} className="flex items-center gap-3 text-sm font-semibold text-emerald-800">
+          <li key={b.text} className="flex items-center gap-3 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
             <b.icon className="h-5 w-5 shrink-0 text-emerald-600" />
             {b.text}
           </li>

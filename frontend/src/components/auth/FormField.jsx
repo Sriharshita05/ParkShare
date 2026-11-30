@@ -16,7 +16,7 @@ export default function FormField({ id, label, icon: Icon, error, hint, labelAsi
           <Icon
             aria-hidden="true"
             className={`pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 transition-colors ${
-              error ? 'text-red-400' : 'text-navy-400 group-focus-within:text-brand-600'
+              error ? 'text-red-400' : 'text-navy-400 group-focus-within:text-brand-600 dark:group-focus-within:text-accent'
             }`}
           />
         )}
@@ -24,7 +24,7 @@ export default function FormField({ id, label, icon: Icon, error, hint, labelAsi
           id={id}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
-          className={`w-full rounded-xl border bg-white/90 py-3 text-sm text-navy-900 placeholder:text-navy-400 transition focus:outline-none focus:ring-4 focus:ring-offset-0 disabled:opacity-60 ${
+          className={`w-full rounded-xl border bg-surface/90 py-3 text-sm text-navy-900 placeholder:text-navy-400 transition focus:outline-none focus:ring-4 focus:ring-offset-0 disabled:opacity-60 ${
             Icon ? 'pl-11' : 'pl-4'
           } ${right ? 'pr-12' : 'pr-4'} ${
             error
@@ -36,7 +36,7 @@ export default function FormField({ id, label, icon: Icon, error, hint, labelAsi
         {right && <div className="absolute right-1.5 top-1/2 -translate-y-1/2">{right}</div>}
       </div>
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-red-600">
+        <p id={`${id}-error`} className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
           <AlertCircle className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {error}
         </p>

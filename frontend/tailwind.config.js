@@ -1,55 +1,36 @@
 /** @type {import('tailwindcss').Config} */
+const scale = (name, steps) =>
+  Object.fromEntries(steps.map((n) => [n, `rgb(var(--${name}-${n}) / <alpha-value>)`]))
+
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        navy: {
-          50: '#f1f5fb',
-          100: '#e1e9f6',
-          200: '#c3d3ec',
-          300: '#97b1dc',
-          400: '#6489c6',
-          500: '#4068ad',
-          600: '#2f5190',
-          700: '#274175',
-          800: '#1b2d56',
-          900: '#0f1d3d',
-          950: '#0a1429',
-        },
-        brand: {
-          50: '#eef5ff',
-          100: '#d9e8ff',
-          200: '#bcd6ff',
-          300: '#8ebcff',
-          400: '#5996ff',
-          500: '#3374f6',
-          600: '#1f58e8',
-          700: '#1845cc',
-          800: '#1a3ba5',
-          900: '#1a3782',
-        },
-        emerald: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#34d399',
-          500: '#12b886',
-          600: '#0a9a70',
-          700: '#087a59',
-        },
-        surface: '#f4f8fe',
+        navy: scale('navy', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        brand: scale('brand', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]),
+        emerald: scale('emerald', [50, 100, 200, 300, 400, 500, 600, 700]),
+        ink: scale('ink', [800, 900, 950]),
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Sora"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'sans-serif'],
+        sans: [
+          'Inter', '"Noto Sans Devanagari"', '"Noto Sans Telugu"', '"Noto Sans Gurmukhi"',
+          'ui-sans-serif', 'system-ui', 'sans-serif',
+        ],
+        display: [
+          '"Playfair Display"', '"Times New Roman"', 'Times', '"Noto Serif Devanagari"', '"Noto Serif Telugu"', '"Noto Serif Gurmukhi"',
+          'serif',
+        ],
       },
       boxShadow: {
-        soft: '0 1px 2px rgba(15,29,61,.04), 0 4px 16px -4px rgba(15,29,61,.08)',
-        card: '0 1px 2px rgba(15,29,61,.05), 0 12px 32px -12px rgba(15,29,61,.16)',
-        lift: '0 2px 4px rgba(15,29,61,.06), 0 24px 48px -16px rgba(31,88,232,.28)',
-        glow: '0 8px 24px -6px rgba(51,116,246,.5)',
+        soft: '0 1px 2px rgba(32,43,39,.04)',
+        card: '0 1px 3px rgba(32,43,39,.05), 0 8px 24px -12px rgba(32,43,39,.10)',
+        lift: '0 2px 6px rgba(32,43,39,.05), 0 16px 32px -16px rgba(32,43,39,.16)',
+        glow: '0 1px 2px rgba(36,92,70,.20)',
       },
       keyframes: {
         'fade-up': {

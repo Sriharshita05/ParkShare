@@ -6,12 +6,12 @@ import ParkingIllustration from './ParkingIllustration'
 export default function AuthShowcase() {
   return (
     <aside
-      className="relative isolate hidden overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-[#2b2a7c] p-10 text-white lg:flex lg:flex-col xl:p-12"
+      className="scheme-light relative isolate hidden overflow-hidden bg-gradient-to-br from-ink-950 via-ink-900 to-brand-800 p-10 text-white lg:flex lg:flex-col xl:p-12"
       aria-label="About ParkShare"
     >
       {/* ambient lighting */}
       <div className="pointer-events-none absolute -left-24 -top-24 -z-10 h-80 w-80 animate-drift rounded-full bg-brand-500/35 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -right-20 -z-10 h-96 w-96 animate-drift-slow rounded-full bg-[#7b5cff]/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -right-20 -z-10 h-96 w-96 animate-drift-slow rounded-full bg-accent/20 blur-3xl" />
       {/* parking-grid pattern */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 opacity-[.07] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
@@ -23,7 +23,7 @@ export default function AuthShowcase() {
       />
 
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-glow">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface shadow-glow">
           <LogoMark className="h-7 w-7" />
         </span>
         <span className="font-display text-xl font-extrabold">

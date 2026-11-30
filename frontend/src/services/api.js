@@ -139,3 +139,13 @@ export const login = (payload) => post('/auth/login', payload)
 export const register = (payload) => post('/auth/register', payload)
 export const requestPasswordReset = (payload) => post('/auth/forgot-password', payload)
 export const getCurrentUser = () => request('/auth/me')
+
+// ---- Contact form ------------------------------------------------------------------------------
+// POST /contact  { name, email, subject, message }   (public, rate limited)
+export async function sendContactMessage(payload) {
+  if (USE_MOCK) {
+    await wait()
+    return { ok: true }
+  }
+  return request('/contact', json('POST', payload))
+}

@@ -3,7 +3,7 @@ import Logo from '../ui/Logo'
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-navy-950 text-navy-200">
+    <footer className="scheme-light mt-24 bg-ink-950 text-navy-200">
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo light tagline />
@@ -25,6 +25,8 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><a className="hover:text-white" href="/#how-it-works">How it works</a></li>
             <li><a className="hover:text-white" href="/#features">Features</a></li>
+            <li><a className="hover:text-white" href="/#about">About</a></li>
+            <li><a className="hover:text-white" href="/#contact">Contact</a></li>
             <li><Link className="hover:text-white" to="/auth">Log in</Link></li>
           </ul>
         </div>

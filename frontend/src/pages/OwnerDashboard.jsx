@@ -7,7 +7,7 @@ import { getOwnerDashboard } from '../services/api'
 import { rupees } from '../utils/format'
 
 function Stat({ icon: Icon, label, value, note, tone = 'blue' }) {
-  const tones = { blue: 'bg-brand-50 text-brand-600', green: 'bg-emerald-50 text-emerald-600', navy: 'bg-navy-50 text-navy-700' }
+  const tones = { blue: 'bg-brand-50 text-brand-600 dark:text-accent', green: 'bg-emerald-50 text-emerald-600', navy: 'bg-navy-50 text-navy-700' }
   return (
     <div className="card card-hover p-5">
       <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${tones[tone]}`}>
@@ -25,7 +25,7 @@ function ListSpaceModal({ onClose, onSave }) {
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
   const valid = form.title.trim() && form.address.trim() && Number(form.price) > 0
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-navy-950/50 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="List a new space">
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-ink-950/50 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="List a new space">
       <form
         onSubmit={(e) => { e.preventDefault(); if (valid) onSave(form) }}
         className="card w-full max-w-md animate-fade-up p-6 shadow-lift"
@@ -122,7 +122,7 @@ export default function OwnerDashboard() {
         <h2 className="p-6 pb-3 font-bold">Recent bookings</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="bg-surface text-xs uppercase tracking-wide text-navy-500">
+            <thead className="bg-navy-50 text-xs uppercase tracking-wide text-navy-500">
               <tr>
                 {['Booking', 'Driver', 'Space', 'When', 'Amount', 'Status'].map((h) => (
                   <th key={h} scope="col" className="px-6 py-3 font-semibold">{h}</th>

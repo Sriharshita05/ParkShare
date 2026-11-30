@@ -8,7 +8,7 @@ export default function ProtectedRoute({ children, roles }) {
 
   // Still verifying a saved login: don't redirect yet.
   if (!ready) {
-    return <div className="grid min-h-[50vh] place-items-center text-slate-500">Loading…</div>
+    return <div className="grid min-h-[50vh] place-items-center text-navy-500">Loading…</div>
   }
   if (!user) {
     return <Navigate to="/auth" replace state={{ from: location.pathname }} />

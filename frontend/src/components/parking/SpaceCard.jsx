@@ -25,7 +25,7 @@ export function SpaceThumb({ space, className = 'h-24 w-24' }) {
     >
       <div className="absolute inset-0 dot-grid opacity-60" />
       <Car className="relative h-9 w-9 text-navy-700" />
-      <span className="absolute bottom-1.5 left-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[10px] font-bold text-navy-700">
+      <span className="absolute bottom-1.5 left-1.5 rounded bg-surface/90 px-1.5 py-0.5 text-[10px] font-bold text-navy-700">
         {space.type}
       </span>
     </div>
@@ -45,7 +45,7 @@ export default function SpaceCard({ space, selected, onSelect }) {
           <div className="flex items-start justify-between gap-2">
             <h3 className="truncate text-base font-bold text-navy-900">{space.title}</h3>
             <div className="text-right">
-              <div className="font-display text-lg font-extrabold leading-none text-brand-700">
+              <div className="font-display text-lg font-extrabold leading-none text-brand-700 dark:text-accent">
                 {rupees(space.pricePerHour)}
                 <span className="text-xs font-medium text-navy-500">/hr</span>
               </div>
@@ -80,7 +80,7 @@ export default function SpaceCard({ space, selected, onSelect }) {
         <Link
           to={`/space/${space.id}`}
           onClick={(e) => e.stopPropagation()}
-          className="rounded-lg bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-600"
+          className="rounded-lg bg-ink-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-600"
         >
           View & book
         </Link>

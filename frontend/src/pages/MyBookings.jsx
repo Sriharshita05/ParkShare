@@ -40,7 +40,7 @@ function BookingCard({ booking, phase }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           {space ? (
-            <Link to={`/space/${space.id}`} className="font-bold text-navy-900 hover:text-brand-700 hover:underline">
+            <Link to={`/space/${space.id}`} className="font-bold text-navy-900 hover:text-brand-700 dark:hover:text-accent hover:underline">
               {space.title}
             </Link>
           ) : (
@@ -138,7 +138,7 @@ export default function MyBookings() {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-400/10 dark:text-red-300">
           {error}
         </p>
       )}
@@ -152,7 +152,7 @@ export default function MyBookings() {
 
       {!error && bookings !== null && bookings.length === 0 && (
         <div className="card p-10 text-center">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:text-accent">
             <Car className="h-7 w-7" />
           </span>
           <h2 className="mt-4 text-lg font-bold">{t('bookings.emptyTitle')}</h2>

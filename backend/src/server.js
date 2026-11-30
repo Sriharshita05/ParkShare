@@ -6,6 +6,7 @@ import User from './models/User.js'
 import authRoutes from './routes/auth.js'
 import otpRoutes from './routes/otp.js'
 import chatRoutes from './routes/chat.js'
+import contactRoutes from './routes/contact.js'
 import spaceRoutes from './routes/spaces.js'
 import bookingRoutes from './routes/bookings.js'
 import ownerRoutes from './routes/owner.js'
@@ -32,6 +33,7 @@ app.use('/api/auth', otpRoutes)
 app.post('/api/auth/register', requireVerifiedEmail)
 app.use('/api/auth', authRoutes)
 app.use('/api/chat', chatRoutes)
+app.use('/api/contact', contactRoutes)
 app.use('/api/spaces', spaceRoutes)
 app.use('/api/bookings', bookingRoutes)
 app.use('/api/owner', ownerRoutes)

@@ -19,7 +19,7 @@ const ai = [
 export default function Features() {
   const ref = useReveal()
   return (
-    <section id="features" className="scroll-mt-24 bg-white/60 py-20">
+    <section id="features" className="scroll-mt-24 bg-surface/60 py-20">
       <div className="container-page">
         <SectionHeading
           eyebrow="Key features"
@@ -29,7 +29,7 @@ export default function Features() {
         <div ref={ref} className="reveal mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <article key={f.title} className="card card-hover p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:text-accent">
                 <f.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-4 text-lg font-bold text-navy-900">{f.title}</h3>
@@ -38,7 +38,7 @@ export default function Features() {
           ))}
         </div>
 
-        <div className="relative mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 to-navy-800 p-8 text-white shadow-lift sm:p-10">
+        <div className="scheme-light relative mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-ink-900 to-ink-800 p-8 text-white shadow-lift sm:p-10">
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-500/30 blur-3xl" />
           <div className="relative grid gap-8 lg:grid-cols-3 lg:items-center">
             <div>

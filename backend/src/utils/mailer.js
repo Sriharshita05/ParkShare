@@ -55,3 +55,41 @@ export async function sendOtpEmail(to, otp) {
     throw new Error(`Brevo ${response.status}: ${body.message || response.statusText}`)
   }
 }
+
+// ---- Contact form -------------------------------------------------------------------------------
+// Emails a message from the website's contact form to the team. Replies go straight to the visitor.
+// Recipient: CONTACT_TO if set, otherwise the MAIL_FROM address.
+const escapeHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
+export async function sendContactEmail({ name, email, subject, message }) {
+  const recipient = process.env.CONTACT_TO ? { email: process.env.CONTACT_TO.trim() } : { email: parseSender(process.env.MAIL_FROM).email }
+  const safe = { name: escapeHtml(name), email: escapeHtml(email), subject: escapeHtml(subject), message: escapeHtml(message) }
+
+  const response = await fetch(BREVO_URL, {
+    method: 'POST',
+    headers: {
+      'api-key': process.env.BREVO_API_KEY,
+      'content-type': 'application/json',
+      accept: 'application/json',
+    },
+    body: JSON.stringify({
+      sender: parseSender(process.env.MAIL_FROM),
+      to: [recipient],
+      replyTo: { email, name },
+      subject: `[ParkShare contact] ${subject}`.slice(0, 200),
+      textContent: `From: ${name} <${email}>\n\n${message}`,
+      htmlContent: `<div style="font-family:Georgia,'Times New Roman',serif;padding:16px;max-width:560px">
+        <p style="margin:0 0 4px"><strong>${safe.name}</strong> &lt;${safe.email}&gt;</p>
+        <p style="margin:0 0 16px;color:#555">${safe.subject}</p>
+        <p style="margin:0;white-space:pre-wrap">${safe.message}</p>
+      </div>`,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  })
+
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}))
+    throw new Error(`Brevo ${response.status}: ${body.message || response.statusText}`)
+  }
+}

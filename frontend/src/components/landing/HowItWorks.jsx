@@ -13,7 +13,7 @@ const steps = [
 export default function HowItWorks() {
   const ref = useReveal()
   return (
-    <section id="how-it-works" className="container-page scroll-mt-24 py-20">
+    <section id="how-it-works" className="container-page scroll-mt-24 pb-20 pt-12">
       <SectionHeading
         eyebrow="How it works"
         title="From search to parked in five steps"
@@ -23,9 +23,9 @@ export default function HowItWorks() {
         <div className="absolute left-[10%] right-[10%] top-8 hidden h-px bg-gradient-to-r from-transparent via-brand-300 to-transparent lg:block" />
         {steps.map((s, i) => (
           <li key={s.title} className="relative text-center">
-            <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-navy-100 bg-white text-brand-600 shadow-card">
+            <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-navy-100 bg-surface text-brand-600 dark:text-accent shadow-card">
               <s.icon className="h-7 w-7" />
-              <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">
+              <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-ink-900 text-xs font-bold text-white">
                 {i + 1}
               </span>
             </div>

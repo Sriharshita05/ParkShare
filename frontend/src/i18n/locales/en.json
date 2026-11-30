@@ -1,6 +1,12 @@
 {
-  "language": { "label": "Language", "select": "Select language" },
-  "common": { "pleaseWait": "Please wait…", "somethingWrong": "Something went wrong. Please try again." },
+  "language": {
+    "label": "Language",
+    "select": "Select language"
+  },
+  "common": {
+    "pleaseWait": "Please wait…",
+    "somethingWrong": "Something went wrong. Please try again."
+  },
   "nav": {
     "findParking": "Find Parking",
     "listYourSpace": "List Your Space",
@@ -12,13 +18,31 @@
     "logOut": "Log out",
     "toggleMenu": "Toggle menu",
     "mainMenu": "Main",
-    "mobileMenu": "Mobile"
+    "mobileMenu": "Mobile",
+    "about": "About",
+    "contact": "Contact"
   },
-  "roles": { "admin": "Admin", "owner": "Space owner", "driver": "Driver" },
+  "roles": {
+    "admin": "Admin",
+    "owner": "Space owner",
+    "driver": "Driver"
+  },
   "auth": {
-    "login": { "title": "Welcome back", "text": "Log in to continue.", "cta": "Log in" },
-    "signup": { "title": "Create your account", "text": "Start parking smarter in a minute.", "cta": "Create account" },
-    "forgot": { "title": "Reset your password", "text": "Enter your email and we'll send you reset instructions.", "cta": "Send reset link" },
+    "login": {
+      "title": "Welcome back",
+      "text": "Log in to continue.",
+      "cta": "Log in"
+    },
+    "signup": {
+      "title": "Create your account",
+      "text": "Start parking smarter in a minute.",
+      "cta": "Create account"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we'll send you reset instructions.",
+      "cta": "Send reset link"
+    },
     "iWantTo": "I want to",
     "roleFind": "Find parking",
     "roleList": "List my space",
@@ -119,7 +143,11 @@
     "Lift access": "Lift access",
     "Open air": "Open air"
   },
-  "vehicles": { "Car": "Car", "SUV": "SUV", "Bike": "Bike" },
+  "vehicles": {
+    "Car": "Car",
+    "SUV": "SUV",
+    "Bike": "Bike"
+  },
   "bookings": {
     "title": "My bookings",
     "findParking": "Find parking",
@@ -188,5 +216,76 @@
     "incorrectOtp_other": "Incorrect OTP. {{count}} attempts left.",
     "waitSeconds_one": "Please wait {{count}} second before requesting another OTP.",
     "waitSeconds_other": "Please wait {{count}} seconds before requesting another OTP."
+  },
+  "hero": {
+    "titleLine1": "Parking made",
+    "titleAccent": "simple.",
+    "subtitle": "Find convenient parking spaces near your destination.",
+    "questionLabel": "Where do you want to park?",
+    "placeholder": "Enter location or destination",
+    "useMyLocation": "Use my current location",
+    "findParking": "Find parking",
+    "secure": "Secure Payments",
+    "instant": "Instant Booking",
+    "support": "24/7 Support",
+    "locationUnsupported": "Your browser does not support location detection.",
+    "locationDenied": "Location permission was denied. You can type a place instead.",
+    "locationFailed": "We could not detect your location. Please type a place instead.",
+    "imageAlt": "A modern multi-storey parking garage with a large P sign",
+    "badge": "Community-powered parking",
+    "stat1Value": "12 min",
+    "stat1Label": "average search time",
+    "stat2Value": "₹18k",
+    "stat2Label": "monthly earnings for top owners",
+    "stat3Value": "4.7★",
+    "stat3Label": "average space rating"
+  },
+  "about": {
+    "eyebrow": "About ParkShare",
+    "title": "Parking, shared by the community",
+    "intro": "ParkShare is a marketplace that connects drivers who need a place to park with people and companies who have unused parking space. Everyone gets something useful out of a space that would otherwise sit empty.",
+    "driversTitle": "For drivers",
+    "driversText": "Search near your destination, compare price, distance and amenities, then book a verified space and pay only for the time you use. No more circling the block.",
+    "ownersTitle": "For space owners",
+    "ownersText": "Own a driveway, garage or lot? List it in a few minutes, set your own price and availability, and earn steady income while you stay in control.",
+    "benefitsTitle": "Why people use ParkShare",
+    "benefit1": "Saves time spent hunting for parking",
+    "benefit2": "Extra income from unused space",
+    "benefit3": "Verified owners and secure payments",
+    "benefit4": "Less fuel wasted and less traffic",
+    "howTitle": "How ParkShare works",
+    "step1Title": "Search",
+    "step1Text": "Enter where you are going and see nearby spaces with price and distance.",
+    "step2Title": "Book",
+    "step2Text": "Choose a verified space, pick your time and pay securely.",
+    "step3Title": "Park or earn",
+    "step3Text": "Drivers park without stress. Owners earn from space that was sitting idle.",
+    "missionTitle": "Our mission",
+    "missionText": "To make everyday parking simple, fair and stress-free by turning unused spaces into places drivers can trust.",
+    "visionTitle": "Our vision",
+    "visionText": "Cities where nobody circles for parking, space is used well, and every neighbourhood benefits."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "We would love to hear from you",
+    "intro": "Questions about booking, listing a space or your account? Send us a message and we will get back to you.",
+    "emailLabel": "Email",
+    "supportLabel": "Support",
+    "supportValue": "Use the form, or ask the ParkShare Assistant any time",
+    "hoursLabel": "Response time",
+    "hoursValue": "Usually within one working day",
+    "locationLabel": "Service area",
+    "locationValue": "India",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you! Your message has been sent. We will reply by email soon.",
+    "errName": "Please enter your name (at least 2 characters).",
+    "errEmail": "Please enter a valid email address.",
+    "errSubject": "Please enter a subject (at least 3 characters).",
+    "errMessage": "Please write a message (at least 10 characters)."
   }
 }

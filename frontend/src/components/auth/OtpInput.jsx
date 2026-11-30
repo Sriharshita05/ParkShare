@@ -84,7 +84,7 @@ export default function OtpInput({ value, onChange, onEnter, length = 6, disable
           autoComplete={i === 0 ? 'one-time-code' : 'off'}
           aria-label={t('otp.digit', { n: i + 1, total: length })}
           aria-invalid={invalid || undefined}
-          className={`h-12 w-full min-w-0 rounded-xl border bg-white text-center text-lg font-bold text-navy-900 outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 sm:h-14 sm:text-xl ${
+          className={`h-12 w-full min-w-0 rounded-xl border bg-surface text-center text-lg font-bold text-navy-900 outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 sm:h-14 sm:text-xl ${
             invalid
               ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
               : digit

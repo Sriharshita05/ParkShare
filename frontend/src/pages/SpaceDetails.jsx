@@ -103,19 +103,19 @@ export default function SpaceDetails() {
 
   return (
     <div className="container-page py-8">
-      <Link to="/find" className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-600 hover:text-brand-700">
+      <Link to="/find" className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-600 hover:text-brand-700 dark:hover:text-accent">
         <ArrowLeft className="h-4 w-4" /> {t('space.backToResults')}
       </Link>
 
       <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_390px]">
         <div className="space-y-6">
           <section className="card overflow-hidden">
-            <div className="relative flex h-56 items-center justify-center bg-gradient-to-br from-navy-800 to-navy-900 sm:h-72">
+            <div className="scheme-light relative flex h-56 items-center justify-center bg-gradient-to-br from-ink-800 to-ink-900 sm:h-72">
               <div className="dot-grid absolute inset-0 opacity-20 invert" />
               <div className="relative flex h-28 w-48 items-end justify-center rounded-t-2xl border-x-4 border-t-4 border-white/30 bg-white/5 pb-3">
                 <Car className="h-14 w-14 text-white" />
               </div>
-              <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-navy-800">{t(`spaceTypes.${space.type}`, space.type)}</span>
+              <span className="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 text-xs font-bold text-navy-800">{t(`spaceTypes.${space.type}`, space.type)}</span>
             </div>
             <div className="p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -134,7 +134,7 @@ export default function SpaceDetails() {
                   [t('space.spaceLabel'), t('space.cars', { count: space.spots })],
                   [t('space.dailyRate'), rupees(space.pricePerDay)],
                 ].map(([k, v]) => (
-                  <div key={k} className="rounded-xl bg-surface p-3">
+                  <div key={k} className="rounded-xl bg-navy-50 p-3">
                     <dt className="text-[11px] font-semibold uppercase tracking-wide text-navy-500">{k}</dt>
                     <dd className="mt-1 text-sm font-bold text-navy-900">{v}</dd>
                   </div>
@@ -151,7 +151,7 @@ export default function SpaceDetails() {
           <section className="card p-6">
             <h2 className="text-lg font-bold">{t('space.hostedBy')}</h2>
             <div className="mt-4 flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-navy-800 font-bold text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-ink-800 font-bold text-white">
                 {space.owner.name[0]}
               </span>
               <div>
@@ -187,7 +187,7 @@ export default function SpaceDetails() {
           <div className="card p-6 shadow-card">
             <div className="flex items-end justify-between">
               <h2 className="text-lg font-bold">{t('space.bookThisSpace')}</h2>
-              <span className="font-display text-2xl font-extrabold text-brand-700">
+              <span className="font-display text-2xl font-extrabold text-brand-700 dark:text-accent">
                 {rupees(space.pricePerHour)}<span className="text-sm font-medium text-navy-500">{t('space.perHour', { price: '' })}</span>
               </span>
             </div>
@@ -202,7 +202,7 @@ export default function SpaceDetails() {
                     aria-pressed={duration.id === d.id}
                     className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${
                       duration.id === d.id
-                        ? 'border-brand-600 bg-brand-50 text-brand-700 ring-2 ring-brand-200'
+                        ? 'border-brand-600 bg-brand-50 text-brand-700 dark:text-accent ring-2 ring-brand-200'
                         : 'border-navy-200 text-navy-700 hover:border-brand-300'
                     }`}
                   >
@@ -231,7 +231,7 @@ export default function SpaceDetails() {
               </div>
             </dl>
 
-            {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+            {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-400/10 dark:text-red-300">{error}</p>}
 
             <Button size="lg" className="mt-5 w-full" onClick={confirm} loading={booking}>
               {booking ? t('space.confirming') : isGuest ? t('space.loginToBook') : t('space.bookNow', { amount: rupees(price.total) })}

@@ -213,7 +213,7 @@ export default function Auth() {
                     ].map(([id, label, Icon]) => (
                       <label key={id} className="cursor-pointer">
                         <input type="radio" name="role" value={id} checked={values.role === id} onChange={set('role')} className="peer sr-only" />
-                        <span className="flex items-center justify-center gap-2 rounded-xl border border-navy-200 bg-white px-3 py-3 text-sm font-semibold text-navy-600 transition hover:border-brand-300 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-checked:ring-2 peer-checked:ring-brand-200 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">
+                        <span className="flex items-center justify-center gap-2 rounded-xl border border-navy-200 bg-surface px-3 py-3 text-sm font-semibold text-navy-600 transition hover:border-brand-300 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 dark:peer-checked:text-accent peer-checked:ring-2 peer-checked:ring-brand-200 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500">
                           <Icon className="h-4 w-4" aria-hidden="true" /> {label}
                         </span>
                       </label>
@@ -269,7 +269,7 @@ export default function Auth() {
                       </button>
                     </div>
                     {otpMsg && (
-                      <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+                      <p role="alert" className="mt-2 text-sm font-medium text-red-600 dark:text-red-400">
                         {otpMsg.text}
                       </p>
                     )}
@@ -288,7 +288,7 @@ export default function Auth() {
                     </p>
                     <OtpInput value={otp} onChange={setOtp} onEnter={verifyOtp} disabled={otpBusy === 'verify'} invalid={otpMsg?.tone === 'error'} autoFocus />
                     {otpMsg?.tone === 'error' && (
-                      <p role="alert" className="mt-3 text-sm font-medium text-red-600">
+                      <p role="alert" className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">
                         {otpMsg.text}
                       </p>
                     )}
@@ -306,7 +306,7 @@ export default function Auth() {
                         type="button"
                         onClick={sendOtp}
                         disabled={cooldown > 0 || otpBusy !== ''}
-                        className="inline-flex items-center gap-1.5 font-semibold text-brand-700 transition hover:underline disabled:cursor-not-allowed disabled:text-navy-400 disabled:no-underline"
+                        className="inline-flex items-center gap-1.5 font-semibold text-brand-700 dark:text-accent transition hover:underline disabled:cursor-not-allowed disabled:text-navy-400 disabled:no-underline"
                       >
                         {otpBusy === 'send' && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
                         {otpBusy === 'send' ? t('otp.sending') : cooldown > 0 ? t('otp.resendIn', { time: formatCountdown(cooldown) }) : t('otp.resend')}
@@ -323,7 +323,7 @@ export default function Auth() {
                     <p role="status" className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
                       <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" /> {t('otp.verified')}
                     </p>
-                    <button type="button" onClick={resetOtp} className="text-xs font-semibold text-emerald-800 hover:underline">
+                    <button type="button" onClick={resetOtp} className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline">
                       {t('otp.change')}
                     </button>
                   </div>
@@ -349,7 +349,7 @@ export default function Auth() {
                         <Link
                           to="/auth?mode=forgot"
                           state={location.state}
-                          className="text-xs font-semibold text-brand-700 transition hover:text-brand-600 hover:underline"
+                          className="text-xs font-semibold text-brand-700 dark:text-accent transition hover:text-brand-600 dark:hover:text-accent hover:underline"
                         >
                           {t('auth.forgotLink')}
                         </Link>
@@ -374,7 +374,7 @@ export default function Auth() {
               {mode === 'login' && (
                 <label className="animate-fade-up flex w-fit cursor-pointer items-center gap-2.5 text-sm text-navy-700" style={enter(4)}>
                   <input type="checkbox" checked={values.remember} onChange={set('remember')} className="peer sr-only" />
-                  <span className="flex h-5 w-5 items-center justify-center rounded-md border border-navy-300 bg-white transition peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md border border-navy-300 bg-surface transition peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100">
                     <Check className="h-3.5 w-3.5 text-white" aria-hidden="true" />
                   </span>
                   {t('auth.rememberMe')}
@@ -422,9 +422,9 @@ export default function Auth() {
                   text: t('auth.googleText'),
                 })
               }
-              className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-navy-200 bg-white px-4 py-3 text-sm font-semibold text-navy-800 shadow-soft transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-card"
+              className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-navy-200 bg-surface px-4 py-3 text-sm font-semibold text-navy-800 shadow-soft transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-card"
             >
-              <Globe className="h-[18px] w-[18px] text-brand-600" aria-hidden="true" />
+              <Globe className="h-[18px] w-[18px] text-brand-600 dark:text-accent" aria-hidden="true" />
               {t('auth.google')}
             </button>
           </div>
@@ -434,7 +434,7 @@ export default function Auth() {
           {mode === 'login' && (
             <>
               {t('auth.newHere')}{' '}
-              <Link to="/auth?mode=signup" state={location.state} className="font-semibold text-brand-700 hover:underline">
+              <Link to="/auth?mode=signup" state={location.state} className="font-semibold text-brand-700 dark:text-accent hover:underline">
                 {t('auth.createLink')}
               </Link>
             </>
@@ -442,13 +442,13 @@ export default function Auth() {
           {mode === 'signup' && (
             <>
               {t('auth.haveAccount')}{' '}
-              <Link to="/auth" state={location.state} className="font-semibold text-brand-700 hover:underline">
+              <Link to="/auth" state={location.state} className="font-semibold text-brand-700 dark:text-accent hover:underline">
                 {t('auth.loginLink')}
               </Link>
             </>
           )}
           {mode === 'forgot' && (
-            <Link to="/auth" state={location.state} className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline">
+            <Link to="/auth" state={location.state} className="inline-flex items-center gap-1.5 font-semibold text-brand-700 dark:text-accent hover:underline">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t('auth.backToLogin')}
             </Link>
           )}

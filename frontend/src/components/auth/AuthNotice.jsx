@@ -1,8 +1,8 @@
 import { AlertCircle, Info } from 'lucide-react'
 
 const tones = {
-  error: { box: 'border-red-200 bg-red-50 text-red-800', icon: AlertCircle, iconClass: 'text-red-500', role: 'alert' },
-  info: { box: 'border-brand-200 bg-brand-50 text-navy-800', icon: Info, iconClass: 'text-brand-600', role: 'status' },
+  error: { box: 'border-red-200 bg-red-50 text-red-800 dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-200', icon: AlertCircle, iconClass: 'text-red-500', role: 'alert' },
+  info: { box: 'border-brand-200 bg-brand-50 text-navy-800', icon: Info, iconClass: 'text-brand-600 dark:text-accent', role: 'status' },
 }
 
 export default function AuthNotice({ tone = 'info', title, children }) {
