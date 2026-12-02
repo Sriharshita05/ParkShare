@@ -3,6 +3,7 @@ import { BadgeCheck, Clock, Car, Zap, Camera, Shield, Umbrella } from 'lucide-re
 import Badge from '../ui/Badge'
 import Rating from '../ui/Rating'
 import { rupees, distance } from '../../utils/format'
+import { photoUrl } from '../../services/api'
 
 const toneBg = {
   blue: 'from-brand-100 to-brand-200',
@@ -19,6 +20,15 @@ const demandBadge = {
 const amenityIcon = { CCTV: Camera, 'EV-ready': Zap, Covered: Umbrella, 'Security guard': Shield }
 
 export function SpaceThumb({ space, className = 'h-24 w-24' }) {
+  const photo = photoUrl(space, 0)
+  if (photo) {
+    return (
+      <div className={`relative shrink-0 overflow-hidden rounded-xl bg-navy-100 ${className}`}>
+        <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+        <span className="absolute bottom-1.5 left-1.5 rounded bg-surface/90 px-1.5 py-0.5 text-[10px] font-bold text-navy-700">{space.type}</span>
+      </div>
+    )
+  }
   return (
     <div
       className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${toneBg[space.tone]} ${className}`}
@@ -52,8 +62,11 @@ export default function SpaceCard({ space, selected, onSelect }) {
             </div>
           </div>
           <p className="mt-1 truncate text-sm text-navy-500">
-            {distance(space.distanceM)} from {space.landmark} · {space.address}
+            {space.address}
           </p>
+          {space.distanceFromSearch && (
+            <p className="mt-0.5 text-xs font-semibold text-brand-700 dark:text-accent">{distance(space.distanceM)} away</p>
+          )}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Rating value={space.rating} count={space.reviews} />
             {space.owner.verified && (

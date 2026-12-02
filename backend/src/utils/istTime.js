@@ -44,3 +44,21 @@ export function shortName(name) {
   if (parts.length === 1) return parts[0]
   return `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`
 }
+
+// ---- Helpers for booking and availability -------------------------------------------------------
+export const MINUTE_MS = 60 * 1000
+
+// "2026-12-05" -> the UTC timestamp of midnight (IST) that day, or null when the text is not a real date.
+export function istMidnight(dateText) {
+  if (typeof dateText !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateText)) return null
+  const [y, m, d] = dateText.split('-').map(Number)
+  const t = Date.UTC(y, m - 1, d) - IST_MS
+  const check = new Date(t + IST_MS)
+  // Reject dates JavaScript would silently roll over (e.g. 2026-02-31).
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) return null
+  return t
+}
+
+// Minutes since midnight (IST) for a timestamp, and the weekday (0 = Sunday) in IST.
+export const minutesOfDay = (t) => Math.floor((t - startOfDay(t)) / MINUTE_MS)
+export const dayOfWeek = (t) => ist(t).getUTCDay()

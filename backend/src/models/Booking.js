@@ -1,5 +1,11 @@
 import mongoose from 'mongoose'
 
+// pending   : waiting for the owner to accept (only for spaces with instant booking switched off)
+// confirmed : accepted, or booked instantly
+// cancelled : cancelled by the driver, the owner, or automatically when the owner never answered
+// completed : the booked time has ended
+export const BOOKING_STATUSES = ['pending', 'confirmed', 'cancelled', 'completed']
+
 const bookingSchema = new mongoose.Schema(
   {
     code: { type: String, required: true, unique: true }, // public id, e.g. "BK-4F2A91"
@@ -13,23 +19,37 @@ const bookingSchema = new mongoose.Schema(
     base: { type: Number, required: true }, // what the owner earns
     fee: { type: Number, required: true }, // platform fee
     total: { type: Number, required: true }, // what the driver pays
-    status: { type: String, enum: ['confirmed', 'cancelled'], default: 'confirmed' },
+    status: { type: String, enum: BOOKING_STATUSES, default: 'confirmed' },
+    cancelledBy: { type: String, enum: ['driver', 'owner', 'system', null], default: null },
   },
   { timestamps: true }
 )
 
-// Speeds up the "is this slot free?" check.
-bookingSchema.index({ space: 1, startTime: 1, endTime: 1 })
+// Speeds up the "is this slot free?" check and the status clean-up.
+bookingSchema.index({ space: 1, status: 1, startTime: 1, endTime: 1 })
+bookingSchema.index({ status: 1, endTime: 1 })
 
-// Same shape the old mock createBooking returned ({ id, status, spaceId, hours, vehicle, total }), plus extras.
+const populatedSpace = (space) => space && typeof space === 'object' && space.title !== undefined
+
+// What a driver sees.
 export function bookingToClient(booking) {
   const space = booking.space
-  const populated = space && typeof space === 'object' && space.title !== undefined
+  const populated = populatedSpace(space)
   return {
     id: booking.code,
     status: booking.status,
+    cancelledBy: booking.cancelledBy || null,
     spaceId: String(populated ? space._id : space),
-    ...(populated ? { space: { id: String(space._id), title: space.title, address: space.address } } : {}),
+    ...(populated
+      ? {
+          space: {
+            id: String(space._id),
+            title: space.title,
+            address: space.address,
+            location: space.location?.lat != null ? { lat: space.location.lat, lng: space.location.lng } : null,
+          },
+        }
+      : {}),
     hours: booking.hours,
     vehicle: booking.vehicle,
     base: booking.base,

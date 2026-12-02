@@ -68,7 +68,8 @@ function toQuery(params) {
 const json = (method, payload) => ({ method, body: JSON.stringify(payload) })
 
 // ---- Parking spaces ----------------------------------------------------------------------------
-// GET /spaces?q=&vehicle=&type=&maxPrice=&amenity=   (public)
+// GET /spaces?lat=&lng=&radiusKm=&maxPrice=&vehicle=&type=&amenity=&sort=&q=   (public)
+// With lat/lng each space also carries distanceM (metres from that point) and distanceFromSearch: true.
 export async function searchSpaces(params = {}) {
   if (!USE_MOCK) return request(`/spaces${toQuery(params)}`)
   await wait()
@@ -89,6 +90,14 @@ export async function getSpace(id) {
   return spaces.find((s) => s.id === id) || null
 }
 
+// Free/taken half-hours of one day: { date, spots, allDay, openTime, closeTime, instantBook, slots: [{ time, taken, open }] }
+export const getAvailability = (spaceId, date) =>
+  request(`/spaces/${encodeURIComponent(spaceId)}/availability${toQuery({ date })}`)
+
+// Address of a space photo. `version` changes when the owner changes the photos, so browsers refetch.
+export const photoUrl = (space, index = 0) =>
+  space?.photoCount > index ? `${BASE_URL}/spaces/${encodeURIComponent(space.id)}/photos/${index}?v=${space.photoVersion || 0}` : null
+
 export async function getReviews(spaceId) {
   if (!USE_MOCK) {
     try {
@@ -102,8 +111,8 @@ export async function getReviews(spaceId) {
 }
 
 // ---- Bookings (login required) -----------------------------------------------------------------
-// POST /bookings { spaceId, hours, vehicle } -> { id, status, spaceId, hours, vehicle, total, startTime, endTime }
-// The server works out the price; the "total" sent by the page is ignored.
+// POST /bookings { spaceId, startTime (ISO), hours, vehicle } -> { id, status: 'pending' | 'confirmed', ... }
+// The server works out the price and checks the time is free; a clash returns 409.
 export async function createBooking(payload) {
   if (!USE_MOCK) return request('/bookings', json('POST', payload))
   await wait(900)
@@ -111,6 +120,10 @@ export async function createBooking(payload) {
 }
 
 export const getMyBookings = () => request('/bookings/mine')
+// Owner: bookings on my spaces (optionally ?status=pending), and the two actions on them.
+export const getReceivedBookings = (status) => request(`/bookings/received${toQuery({ status })}`)
+export const cancelBooking = (code) => request(`/bookings/${encodeURIComponent(code)}/cancel`, { method: 'POST' })
+export const confirmBooking = (code) => request(`/bookings/${encodeURIComponent(code)}/confirm`, { method: 'POST' })
 
 // ---- Owner (owner account required) ------------------------------------------------------------
 export async function getOwnerDashboard() {

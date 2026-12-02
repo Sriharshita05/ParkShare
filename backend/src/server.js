@@ -18,6 +18,9 @@ app.disable('x-powered-by')
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY))
 // PATCH and DELETE are needed for editing and deleting spaces; without them the browser blocks those requests.
 app.use(cors({ origin: env.clientOrigin.split(','), methods: ['GET', 'POST', 'PATCH', 'DELETE'] }))
+// Creating or editing a space can carry photos (compressed by the browser to a few hundred KB each), so that
+// route accepts a bigger body. This parser must come before the general one below, which would reject it.
+app.use('/api/spaces', express.json({ limit: '8mb' }))
 app.use(express.json({ limit: '50kb' })) // changed from 10kb so chat history fits
 
 app.get('/api/health', (_req, res) => {

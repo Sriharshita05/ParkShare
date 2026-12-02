@@ -4,6 +4,7 @@ import Booking from '../models/Booking.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 import { wrap } from '../utils/asyncHandler.js'
 import { DAY_MS, shortName, startOfDay, startOfMonth, weekday, whenLabel } from '../utils/istTime.js'
+import { refreshBookingStatuses } from '../utils/bookingStatus.js'
 
 const router = Router()
 
@@ -11,6 +12,8 @@ const sum = (list, pick) => list.reduce((total, item) => total + pick(item), 0)
 
 function phase(booking, now) {
   if (booking.status === 'cancelled') return 'Cancelled'
+  if (booking.status === 'pending') return 'Pending'
+  if (booking.status === 'completed') return 'Completed'
   if (now < +booking.startTime) return 'Upcoming'
   if (now < +booking.endTime) return 'Active'
   return 'Completed'
@@ -24,6 +27,7 @@ router.get(
   requireAuth,
   requireRole('owner', 'admin'),
   wrap(async (req, res) => {
+    await refreshBookingStatuses()
     const now = Date.now()
     const monthStart = startOfMonth(now)
     const prevMonthStart = startOfMonth(now, -1)
@@ -37,7 +41,8 @@ router.get(
         .lean(),
     ])
 
-    const live = bookings.filter((b) => b.status === 'confirmed') // cancelled bookings earn nothing
+    // Only confirmed and completed bookings earn money; pending and cancelled ones do not.
+    const live = bookings.filter((b) => b.status === 'confirmed' || b.status === 'completed')
     const thisMonth = live.filter((b) => +b.startTime >= monthStart)
     const lastMonthEarnings = sum(
       live.filter((b) => +b.startTime < monthStart),
@@ -101,6 +106,7 @@ router.get(
         bookingsMonth: thisMonth.length,
         occupancy,
         rating,
+        pendingRequests: bookings.filter((b) => b.status === 'pending').length,
       },
       series,
       listings,

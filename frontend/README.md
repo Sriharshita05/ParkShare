@@ -39,3 +39,11 @@ backend in `../backend` (see its README for setup). The API URL defaults to `htt
 override it with `VITE_API_URL` in a `.env` file. Parking spaces and bookings still use sample data.
 
 After login, drivers go to Find Parking; space owners and the admin go to the owner dashboard.
+
+## Parking spaces, search, map and bookings
+
+- **Maps** use Leaflet with OpenStreetMap tiles (free, no key). Set `VITE_MAPBOX_TOKEN` to use Mapbox tiles and Mapbox address search instead. Google Maps is not embedded (it needs a billing key); every space has a "Get directions" button that opens Google Maps.
+- **Find Parking** searches by place (Nominatim / Mapbox geocoding runs only when you press Search) or "Near me", and filters by distance, price, vehicle and amenities on the server.
+- **Space page**: photos, map, pick a date, a start time from the live free/taken grid and a duration. Times are Indian Standard Time.
+- **Owner dashboard**: add, edit, pause and delete spaces (photos, map pin, price, opening hours and days, vehicle types, instant or approve-each-request), confirm or decline requests.
+- **My bookings**: pending, confirmed, completed and cancelled bookings, with cancel.

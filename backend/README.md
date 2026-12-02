@@ -42,3 +42,18 @@ Then run the frontend (`npm install` and `npm run dev` in `frontend/`) and log i
 | POST | `/api/auth/forgot-password` | `email` | generic message (email sending not built yet) |
 
 Errors come back as `{ "detail": "..." }`. Login and signup are rate limited.
+
+## Spaces, search and bookings
+
+- `GET /api/spaces?lat=&lng=&radiusKm=&maxPrice=&vehicle=&amenity=&sort=&q=` public search. With `lat`/`lng` every result carries `distanceM`.
+- `POST/PATCH/DELETE /api/spaces` (owner): location `{lat,lng}` is required, photos go in `addPhotos` (data URLs, max 5, 1.5 MB each) and `removePhotos` (indexes). Photos are stored in MongoDB and served from `/api/spaces/:id/photos/:i`.
+- `GET /api/spaces/:id/availability?date=YYYY-MM-DD` free/taken half hours for one day (IST).
+- `POST /api/bookings { spaceId, startTime, hours, vehicle }` books a slot. Overlaps are checked under a short per-space lock, plus a re-check after saving, so a space can never be booked past its number of spots (409 when full).
+- Booking status: `pending` (space needs owner approval, holds the slot), `confirmed`, `cancelled`, `completed`. `POST /api/bookings/:code/confirm` (owner) and `/cancel` (driver before start, owner any time before end). Confirmed bookings become completed after their end time, and pending ones still unanswered at their start time are cancelled; this happens on read, so no cron job is needed.
+- Existing spaces without a map location do not appear in distance searches until the owner edits them and places the pin.
+- `npm run seed:spaces -- owner@example.com` loads sample spaces with real locations.
+
+### Tests
+
+`npm test` runs the pure-logic tests. The API tests need a throwaway database:
+`TEST_MONGODB_URI=mongodb://127.0.0.1:27017/parkshare_test npm test` (every collection in it is emptied).

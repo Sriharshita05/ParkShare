@@ -125,3 +125,28 @@
   .reveal { opacity: 1; transform: none; }
 }
 
+
+/* ---- Maps (Leaflet) ------------------------------------------------------------------------- */
+.leaflet-container { font-family: inherit; background: rgb(var(--ps-map-bg, 226 232 240)); }
+.dark .leaflet-container { --ps-map-bg: 17 24 39; }
+/* OpenStreetMap tiles in dark mode: invert and tint. Mapbox uses its own dark style, so it is excluded. */
+.dark .leaflet-container:not(.ps-mapbox) .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.8); }
+.dark .leaflet-control-attribution { background: rgba(15, 23, 42, 0.8); color: #94a3b8; }
+.dark .leaflet-control-attribution a { color: #cbd5e1; }
+.dark .leaflet-bar a { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+.ps-pin-wrap { background: none; border: 0; }
+.ps-pin {
+  position: absolute; transform: translate(-50%, -100%);
+  white-space: nowrap; border-radius: 9999px; padding: 4px 10px;
+  font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer;
+  background: #ffffff; color: #14532d; border: 2px solid #16a34a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.ps-pin::after {
+  content: ''; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px;
+  background: inherit; border: inherit; border-top: 0; border-left: 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+.ps-pin-selected { background: #16a34a; color: #fff; border-color: #14532d; transform: translate(-50%, -100%) scale(1.12); }
+.ps-dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 9999px; background: #2563eb; border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25); }
+.ps-dot-pick { background: #16a34a; box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.3); width: 20px; height: 20px; margin: -10px 0 0 -10px; }

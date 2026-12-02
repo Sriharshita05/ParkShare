@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
-import { IndianRupee, CalendarCheck, Gauge, Star, Plus, TrendingUp, X } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { IndianRupee, CalendarCheck, Gauge, Star, Plus, TrendingUp, Pencil, Trash2, Pause, Play, Check, X, Car, MapPinOff } from 'lucide-react'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
 import EarningsChart from '../components/owner/EarningsChart'
-import { getOwnerDashboard } from '../services/api'
+import SpaceForm from '../components/owner/SpaceForm'
+import { SpaceThumb } from '../components/parking/SpaceCard'
+import { getOwnerDashboard, getMySpaces, getReceivedBookings, updateSpace, deleteSpace, confirmBooking, cancelBooking } from '../services/api'
 import { rupees } from '../utils/format'
 
 function Stat({ icon: Icon, label, value, note, tone = 'blue' }) {
@@ -20,51 +22,59 @@ function Stat({ icon: Icon, label, value, note, tone = 'blue' }) {
   )
 }
 
-function ListSpaceModal({ onClose, onSave }) {
-  const [form, setForm] = useState({ title: '', address: '', price: '', spots: 1 })
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
-  const valid = form.title.trim() && form.address.trim() && Number(form.price) > 0
-  return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-ink-950/50 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="List a new space">
-      <form
-        onSubmit={(e) => { e.preventDefault(); if (valid) onSave(form) }}
-        className="card w-full max-w-md animate-fade-up p-6 shadow-lift"
-      >
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold">List a new space</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 hover:bg-navy-50" aria-label="Close"><X className="h-5 w-5" /></button>
-        </div>
-        <div className="mt-5 space-y-4">
-          <div><label className="label" htmlFor="t">Space name</label><input id="t" className="input" value={form.title} onChange={set('title')} placeholder="e.g. Covered garage bay" /></div>
-          <div><label className="label" htmlFor="a">Address</label><input id="a" className="input" value={form.address} onChange={set('address')} placeholder="Street, sector or landmark" /></div>
-          <div className="grid grid-cols-2 gap-4">
-            <div><label className="label" htmlFor="p">Price per hour (₹)</label><input id="p" type="number" min="1" className="input" value={form.price} onChange={set('price')} /></div>
-            <div><label className="label" htmlFor="s">Cars</label><input id="s" type="number" min="1" className="input" value={form.spots} onChange={set('spots')} /></div>
-          </div>
-        </div>
-        <div className="mt-6 flex gap-3">
-          <Button type="button" variant="secondary" className="flex-1" onClick={onClose}>Cancel</Button>
-          <Button type="submit" className="flex-1" disabled={!valid}>Publish listing</Button>
-        </div>
-      </form>
-    </div>
-  )
-}
+const statusTone = { Pending: 'amber', Upcoming: 'blue', Active: 'blue', Completed: 'green', Cancelled: 'navy' }
+const whenText = (b) =>
+  `${new Date(b.startTime).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} → ${new Date(b.endTime).toLocaleString('en-IN', { hour: 'numeric', minute: '2-digit' })}`
 
 export default function OwnerDashboard() {
   const [data, setData] = useState(null)
-  const [modal, setModal] = useState(false)
+  const [spaces, setSpaces] = useState([])
+  const [requests, setRequests] = useState([])
+  const [form, setForm] = useState(null) // null = closed, {} = add, { space } = edit
+  const [loadError, setLoadError] = useState('')
+  const [actionError, setActionError] = useState('')
+  const [busyId, setBusyId] = useState('')
 
-  useEffect(() => {
-    getOwnerDashboard().then(setData)
+  const load = useCallback(async () => {
+    try {
+      const [dash, mine, pending] = await Promise.all([getOwnerDashboard(), getMySpaces(), getReceivedBookings('pending')])
+      setData(dash)
+      setSpaces(mine)
+      setRequests(pending)
+      setLoadError('')
+    } catch (err) {
+      setLoadError(err.message || 'Could not load your dashboard.')
+    }
   }, [])
 
-  const addListing = (f) => {
-    setData((d) => ({
-      ...d,
-      listings: [{ id: `new-${Date.now()}`, title: f.title, status: 'Pending review', price: Number(f.price), bookings: 0, earnings: 0 }, ...d.listings],
-    }))
-    setModal(false)
+  useEffect(() => {
+    load()
+  }, [load])
+
+  const run = async (id, action) => {
+    setBusyId(id)
+    setActionError('')
+    try {
+      await action()
+      await load()
+    } catch (err) {
+      setActionError(err.message || 'That did not work. Please try again.')
+    }
+    setBusyId('')
+  }
+
+  const togglePause = (s) => run(s.id, () => updateSpace(s.id, { status: s.status === 'active' ? 'paused' : 'active' }))
+  const remove = (s) => {
+    if (window.confirm(`Delete "${s.title}"? This cannot be undone.`)) run(s.id, () => deleteSpace(s.id))
+  }
+
+  if (loadError && !data) {
+    return (
+      <div className="container-page py-16 text-center">
+        <p role="alert" className="mx-auto max-w-md rounded-lg bg-red-50 p-4 text-sm text-red-700 dark:bg-red-400/10 dark:text-red-300">{loadError}</p>
+        <Button className="mt-4" onClick={load}>Try again</Button>
+      </div>
+    )
   }
 
   if (!data) {
@@ -74,7 +84,8 @@ export default function OwnerDashboard() {
       </div>
     )
   }
-  const { stats, series, listings, bookings } = data
+  const { stats, series, bookings } = data
+  const peak = series.reduce((best, d) => (d.value > (best?.value ?? 0) ? d : best), null)
 
   return (
     <div className="container-page py-8">
@@ -83,7 +94,7 @@ export default function OwnerDashboard() {
           <h1 className="text-2xl font-extrabold sm:text-3xl">Owner dashboard</h1>
           <p className="mt-1 text-sm text-navy-500">Track earnings and manage your parking spaces.</p>
         </div>
-        <Button icon={Plus} onClick={() => setModal(true)}>List a space</Button>
+        <Button icon={Plus} onClick={() => setForm({})}>List a space</Button>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -97,26 +108,78 @@ export default function OwnerDashboard() {
         <section className="card p-6 lg:col-span-3">
           <div className="flex items-center justify-between">
             <h2 className="font-bold">This week</h2>
-            <Badge tone="green" icon={TrendingUp}>Fri is your peak</Badge>
+            {peak && <Badge tone="green" icon={TrendingUp}>{peak.label} is your peak</Badge>}
           </div>
           <div className="mt-6"><EarningsChart data={series} /></div>
         </section>
 
         <section className="card p-6 lg:col-span-2">
-          <h2 className="font-bold">Your listings</h2>
-          <ul className="mt-4 space-y-3">
-            {listings.map((l) => (
-              <li key={l.id} className="flex items-center justify-between rounded-xl border border-navy-100 p-3">
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold">{l.title}</p>
-                  <p className="text-xs text-navy-500">{rupees(l.price)}/hr · {l.bookings} bookings</p>
+          <h2 className="font-bold">Bookings to confirm {requests.length > 0 && <Badge tone="amber" className="ml-1">{requests.length}</Badge>}</h2>
+          {requests.length === 0 ? (
+            <p className="mt-4 text-sm text-navy-500">Nothing waiting. Spaces set to "I approve each request" show new requests here.</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {requests.map((r) => (
+                <li key={r.id} className="rounded-xl border border-navy-100 p-3">
+                  <p className="text-sm font-semibold">{r.driver} · {r.space?.title}</p>
+                  <p className="text-xs text-navy-500">{whenText(r)} · {r.vehicle} · {rupees(r.total)}</p>
+                  <div className="mt-2 flex gap-2">
+                    <Button size="sm" variant="success" icon={Check} loading={busyId === r.id} onClick={() => run(r.id, () => confirmBooking(r.id))}>Confirm</Button>
+                    <Button size="sm" variant="danger" icon={X} disabled={busyId === r.id} onClick={() => run(r.id, () => cancelBooking(r.id))}>Decline</Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      {actionError && <p role="alert" className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-400/10 dark:text-red-300">{actionError}</p>}
+
+      <section className="card mt-5 p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-bold">Your parking spaces</h2>
+          <Button size="sm" variant="secondary" icon={Plus} onClick={() => setForm({})}>Add</Button>
+        </div>
+        {spaces.length === 0 ? (
+          <div className="mt-6 flex flex-col items-center py-6 text-center">
+            <Car className="h-10 w-10 text-navy-300" />
+            <p className="mt-3 font-semibold text-navy-900">You have not listed a space yet</p>
+            <p className="mt-1 text-sm text-navy-500">Add your first space with photos, price and opening hours to start earning.</p>
+            <Button className="mt-4" icon={Plus} onClick={() => setForm({})}>List a space</Button>
+          </div>
+        ) : (
+          <ul className="mt-4 grid gap-3 lg:grid-cols-2">
+            {spaces.map((s) => (
+              <li key={s.id} className="flex gap-3 rounded-xl border border-navy-100 p-3">
+                <SpaceThumb space={s} className="h-20 w-20" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="truncate text-sm font-bold">{s.title}</p>
+                    <Badge tone={s.status === 'active' ? 'green' : 'navy'}>{s.status === 'active' ? 'Active' : 'Paused'}</Badge>
+                  </div>
+                  <p className="truncate text-xs text-navy-500">{s.address}</p>
+                  <p className="mt-0.5 text-xs text-navy-500">
+                    {rupees(s.pricePerHour)}/hr · {s.window} · {s.vehicle.join(', ')}
+                  </p>
+                  {!s.location && (
+                    <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                      <MapPinOff className="h-3.5 w-3.5" /> No map pin yet. Edit it so drivers can find it.
+                    </p>
+                  )}
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    <Button size="sm" variant="secondary" icon={Pencil} onClick={() => setForm({ space: s })}>Edit</Button>
+                    <Button size="sm" variant="secondary" icon={s.status === 'active' ? Pause : Play} loading={busyId === s.id} onClick={() => togglePause(s)}>
+                      {s.status === 'active' ? 'Pause' : 'Resume'}
+                    </Button>
+                    <Button size="sm" variant="danger" icon={Trash2} disabled={busyId === s.id} onClick={() => remove(s)}>Delete</Button>
+                  </div>
                 </div>
-                <Badge tone={l.status === 'Active' ? 'green' : l.status === 'Paused' ? 'navy' : 'amber'}>{l.status}</Badge>
               </li>
             ))}
           </ul>
-        </section>
-      </div>
+        )}
+      </section>
 
       <section className="card mt-5 overflow-hidden">
         <h2 className="p-6 pb-3 font-bold">Recent bookings</h2>
@@ -137,7 +200,7 @@ export default function OwnerDashboard() {
                   <td className="px-6 py-3.5">{b.space}</td>
                   <td className="px-6 py-3.5 text-navy-600">{b.when}</td>
                   <td className="px-6 py-3.5 font-semibold">{rupees(b.amount)}</td>
-                  <td className="px-6 py-3.5"><Badge tone={b.status === 'Active' ? 'blue' : 'green'}>{b.status}</Badge></td>
+                  <td className="px-6 py-3.5"><Badge tone={statusTone[b.status] || 'navy'}>{b.status}</Badge></td>
                 </tr>
               ))}
             </tbody>
@@ -145,7 +208,16 @@ export default function OwnerDashboard() {
         </div>
       </section>
 
-      {modal && <ListSpaceModal onClose={() => setModal(false)} onSave={addListing} />}
+      {form && (
+        <SpaceForm
+          space={form.space || null}
+          onClose={() => setForm(null)}
+          onSaved={() => {
+            setForm(null)
+            load()
+          }}
+        />
+      )}
     </div>
   )
 }

@@ -28,6 +28,21 @@ const EXACT = {
   'Your email verification has expired. Please verify your email again.': 'server.verificationExpired',
   'This OTP has already been used. Please request a new one.': 'server.otpUsed',
   'This OTP has expired. Please request a new one.': 'server.otpExpired',
+  'Booking not found.': 'server.bookingNotFound',
+  'Only a pending booking can be confirmed.': 'server.onlyPendingConfirm',
+  'Please choose a valid date.': 'server.invalidDate',
+  'Please choose a valid start time.': 'server.invalidStartTime',
+  'Please pin the space on the map.': 'server.pinOnMap',
+  'That start time has already passed. Please choose a later time.': 'server.startPassed',
+  'That time is already fully booked. Please choose another time.': 'server.slotFull',
+  'This booking can no longer be cancelled.': 'server.cannotCancel',
+  'This space is busy right now. Please try again in a moment.': 'server.spaceBusy',
+  'This space is not open for the whole time you chose. Please pick a time within its opening hours.': 'server.outsideHours',
+  'You can only manage your own bookings.': 'server.ownBookingsOnly',
+  'Bookings can be made up to 30 days ahead.': 'server.tooFarAhead',
+  'Photos must be JPEG, PNG or WebP images.': 'server.photosType',
+  'Each photo must be under 1.5 MB.': 'server.photoTooBig',
+  'You can add up to 5 photos.': 'server.tooManyPhotos',
 }
 
 const PATTERNS = [
